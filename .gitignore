@@ -22,3 +22,6 @@ data/cache/
 .vscode/
 .idea/
 .DS_Store
+
+# Downloaded orbit data
+*.tle
