@@ -5,6 +5,8 @@ import os
 
 import requests
 from dotenv import load_dotenv
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from skyfield.api import EarthSatellite, load, wgs84
 
 # Read the API key from the .env file
@@ -61,16 +63,36 @@ def get_iss():
         return get_from_n2yo()
 
 
-# ---------- Main program ----------
+# ---------- The server ----------
 
-iss = get_iss()
+app = FastAPI()
 
-now = ts.now()
-position = iss.at(now)
+# Allow the globe page (on Netlify, or on your Mac) to ask this server for data
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["GET"],
+)
 
-lat, lon = wgs84.latlon_of(position)
-height = wgs84.height_of(position)
 
-print("Latitude: ", round(lat.degrees, 2))
-print("Longitude:", round(lon.degrees, 2))
-print("Altitude: ", round(height.km), "km")
+@app.get("/")
+def home():
+    return {"message": "Satellite Tracker server is running"}
+
+
+@app.get("/iss")
+def iss_position():
+    iss = get_iss()
+
+    now = ts.now()
+    position = iss.at(now)
+
+    lat, lon = wgs84.latlon_of(position)
+    height = wgs84.height_of(position)
+
+    return {
+        "name": "ISS",
+        "latitude": round(float(lat.degrees), 2),
+        "longitude": round(float(lon.degrees), 2),
+        "altitude_km": round(float(height.km)),
+    }
