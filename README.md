@@ -20,10 +20,8 @@ In this first version the application tracks the ISS. A server calculates its la
 longitude and altitude from real orbital data, and the website asks the server for the
 position every 5 seconds and updates it on screen.
 
-The website has two pages:
-
-- `index.html`: shows the ISS coordinates.
-- `globe.html`: shows the ISS moving on an interactive 3D globe.
+The website shows the ISS moving on an interactive 3D globe, with its coordinates
+in a panel on the side.
 
 ## How it works
 
@@ -75,7 +73,7 @@ the container image. The Cesium token is used by the browser to load the globe, 
 
 ```
 backend/             Python server
-frontend/            Website (coordinates page and 3D globe)
+frontend/            Website with the 3D globe
 Dockerfile           Instructions to build the server's container
 docker-compose.yml   Starts the server with one command
 netlify.toml         Netlify configuration

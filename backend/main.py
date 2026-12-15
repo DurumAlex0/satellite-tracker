@@ -67,7 +67,6 @@ def get_iss():
 
 app = FastAPI()
 
-# Allow the globe page (on Netlify, or on your Mac) to ask this server for data
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -75,7 +74,7 @@ app.add_middleware(
 )
 
 
-# Lets a website on the internet (Netlify) talk to this server on your own computer
+# Lets a website on the internet talk to this server on your own computer
 @app.middleware("http")
 async def allow_private_network(request, call_next):
     response = await call_next(request)
