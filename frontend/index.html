@@ -4,23 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Satellite Tracker</title>
-
-  <!-- CesiumJS: the library that draws the 3D globe -->
-  <script src="https://cdn.jsdelivr.net/npm/cesium@1.144.0/Build/Cesium/Cesium.js"></script>
-  <link href="https://cdn.jsdelivr.net/npm/cesium@1.144.0/Build/Cesium/Widgets/widgets.css" rel="stylesheet">
-
-  <link href="style.css" rel="stylesheet">
+  <link href="simple.css" rel="stylesheet">
 </head>
 <body>
-  <div id="globe"></div>
-
-  <div id="panel">
+  <main>
     <h1>Satellite Tracker</h1>
-    <p id="status">Loading the ISS position...</p>
-    <p id="details"></p>
-  </div>
+    <p class="subtitle">International Space Station (ISS), live</p>
+
+    <div class="numbers">
+      <div><span class="label">Latitude</span><span id="lat" class="value">–</span></div>
+      <div><span class="label">Longitude</span><span id="lon" class="value">–</span></div>
+      <div><span class="label">Altitude</span><span id="alt" class="value">–</span></div>
+    </div>
+
+    <p id="status">Connecting to the server...</p>
+  </main>
 
   <script src="config.js"></script>
-  <script src="app.js"></script>
+  <script src="simple.js"></script>
 </body>
 </html>
