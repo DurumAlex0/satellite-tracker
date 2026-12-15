@@ -1,0 +1,8 @@
+# Things Docker should NOT copy into the container
+.env
+.venv/
+.git/
+.vscode/
+__pycache__/
+*.tle
+frontend/

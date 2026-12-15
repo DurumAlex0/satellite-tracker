@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Satellite Tracker</title>
+
+  <!-- CesiumJS: the library that draws the 3D globe -->
+  <script src="https://cdn.jsdelivr.net/npm/cesium@1.144.0/Build/Cesium/Cesium.js"></script>
+  <link href="https://cdn.jsdelivr.net/npm/cesium@1.144.0/Build/Cesium/Widgets/widgets.css" rel="stylesheet">
+
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+  <!-- The 3D globe fills the whole page -->
+  <div id="globe"></div>
+
+  <!-- Info panel on top of the globe -->
+  <div id="panel">
+    <h1>Satellite Tracker</h1>
+    <p id="status">Loading the ISS position...</p>
+    <p id="details"></p>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

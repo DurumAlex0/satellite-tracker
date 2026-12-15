@@ -75,6 +75,14 @@ app.add_middleware(
 )
 
 
+# Lets a website on the internet (Netlify) talk to this server on your own computer
+@app.middleware("http")
+async def allow_private_network(request, call_next):
+    response = await call_next(request)
+    response.headers["Access-Control-Allow-Private-Network"] = "true"
+    return response
+
+
 @app.get("/")
 def home():
     return {"message": "Satellite Tracker server is running"}
@@ -86,6 +94,7 @@ def iss_position():
 
     now = ts.now()
     position = iss.at(now)
+
 
     lat, lon = wgs84.latlon_of(position)
     height = wgs84.height_of(position)
