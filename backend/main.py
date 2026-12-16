@@ -1,5 +1,10 @@
 # Satellite Tracker - backend
 # Finds out where the ISS (International Space Station) is right now.
+# FastAPI to create the server
+# CelesTrack to recive the orbit, the server tracks the ISS position. N2YO if it fails.
+# CesiumJS to draw earth via CesiumION
+# Docker container for other users
+# In future use Render to publish Docker server for other computers to use.
 
 import os
 
@@ -19,7 +24,7 @@ SAVED_FILE = "iss.tle"
 ts = load.timescale()
 
 
-# ---------- Three ways to get the ISS's orbit data ----------
+#Three ways to get the ISS's orbit data
 
 def get_from_saved_file():
     satellites = load.tle_file(SAVED_FILE)
@@ -40,7 +45,7 @@ def get_from_n2yo():
     return EarthSatellite(line1, line2, "ISS", ts)
 
 
-# ---------- Decide which way to use ----------
+#Decide which way to use
 
 def saved_file_is_recent():
     # Is there a saved file, and is it less than 2 hours old?
